@@ -1,0 +1,12 @@
+{
+  "name": "mindmap-white-box-testing",
+  "private": true,
+  "type": "module",
+  "description": "White-box (basis path) tests for the MIND MAP scheduler modules",
+  "scripts": {
+    "test": "node --test --test-reporter=spec --no-warnings test/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1"
+  }
+}
