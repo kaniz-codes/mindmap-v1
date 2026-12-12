@@ -66,3 +66,16 @@ test('classes only repeat inside the semester', () => {
   assert.ok(S.busyBlocks(uid, T.addDays(tomorrow, 7), T.addDays(tomorrow, 7)).some((b) => b.kind === 'class'));
   db.prepare('UPDATE user_preferences SET semester_start = NULL, semester_end = NULL WHERE user_id = ?').run(uid);
 });
+
+test('classes can repeat once, daily or weekly', () => {
+  const start = T.addDays(T.today(), 30);
+  const days = [0, 1, 2, 3, 4, 5, 6].map((i) => T.addDays(start, i));
+  const daily = db.prepare("INSERT INTO classes (user_id, course_code, day, start_time, end_time, recurring) VALUES (?, 'DLY 100', 0, '06:00', '06:30', 'daily')").run(uid).lastInsertRowid;
+  const once = db.prepare("INSERT INTO classes (user_id, course_code, day, start_time, end_time, recurring, class_date) VALUES (?, 'ONE 100', ?, '06:30', '07:00', 'once', ?)")
+    .run(uid, T.weekday(days[2]), days[2]).lastInsertRowid;
+  const dates = (code) => S.busyBlocks(uid, days[0], days[6]).filter((b) => b.title === code).map((b) => b.date);
+  assert.deepEqual(dates('DLY 100'), days);
+  assert.deepEqual(dates('ONE 100'), [days[2]]);
+  assert.deepEqual(S.busyBlocks(uid, T.addDays(days[2], 7), T.addDays(days[2], 7)).filter((b) => b.title === 'ONE 100'), []);
+  db.prepare('DELETE FROM classes WHERE id IN (?, ?)').run(daily, once);
+});
