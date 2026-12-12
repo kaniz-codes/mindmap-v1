@@ -1,0 +1,21 @@
+.tour { position: fixed; inset: 0; z-index: 95; }
+.tour-dim { position: absolute; inset: 0; background: rgba(15, 14, 25, 0.5); animation: fade var(--fast) ease-out; }
+/* The highlighted area is a hole in the dim layer, made with one big shadow. */
+.tour-hole {
+  position: fixed; border-radius: 16px; pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(15, 14, 25, 0.5), 0 0 0 3px var(--primary);
+  transition: top 250ms var(--ease), left 250ms var(--ease), width 250ms var(--ease), height 250ms var(--ease);
+}
+.tour-card {
+  position: fixed; display: flex; gap: 12px; align-items: flex-start; padding: 16px 16px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg);
+  animation: fade 180ms ease-out;
+}
+.tour-cat { flex: none; margin-top: -2px; }
+.tour-title { font-family: var(--font-display); font-weight: 800; font-size: 17px; margin-bottom: 4px; }
+.tour-card p { font-size: 14px; color: var(--text-2); line-height: 1.45; }
+.tour-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.tour-dots { display: flex; gap: 4px; margin-right: auto; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+.tour-dots i.on { background: var(--primary); width: 14px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
