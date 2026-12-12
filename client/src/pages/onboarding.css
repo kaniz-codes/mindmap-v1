@@ -1,0 +1,27 @@
+.onb { min-height: 100vh; background: radial-gradient(900px 500px at 100% -10%, var(--primary-soft), transparent 60%), var(--bg); }
+.onb-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; }
+.onb-brand { font-family: var(--font-display); font-weight: 800; }
+.onb-main { max-width: 980px; margin: 0 auto; padding: 12px 24px 48px; display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: start; }
+.onb-progress { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.onb-steps { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.onb-steps li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.onb-steps li span { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 700; flex: none; }
+.onb-steps li.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.onb-steps li.active span { background: var(--primary); color: #fff; border-color: var(--primary); }
+.onb-steps li.done span { background: var(--done); color: #fff; border-color: var(--done); }
+.onb-card { padding: 32px; animation: page-in var(--med) var(--ease); }
+.onb-card h1 { font-size: 26px; margin-top: 14px; }
+.onb-card > p { margin-top: 6px; max-width: 560px; }
+.onb-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary-text); }
+.onb-body { margin: 24px 0 8px; }
+.onb-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow: auto; padding-right: 4px; }
+.onb-considers { display: flex; flex-wrap: wrap; gap: 10px; }
+.onb-considers span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; }
+.onb-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+@media (max-width: 800px) {
+  .onb-main { grid-template-columns: 1fr; padding: 8px 14px 32px; }
+  .onb-progress { position: static; }
+  .onb-steps { display: none; }
+  .onb-card { padding: 20px; }
+  .onb-top { padding: 14px 16px; }
+}
