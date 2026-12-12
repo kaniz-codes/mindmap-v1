@@ -1,0 +1,17 @@
+.review { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.review-head { display: flex; align-items: center; gap: 16px; }
+.review-head h2 { font-size: 22px; margin-top: 4px; }
+.review-kicker { letter-spacing: 0.06em; }
+.review-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.review-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.review-stat b { font-family: var(--font-display); font-size: 24px; line-height: 1.1; }
+.review-stat span { font-size: 12px; color: var(--muted); }
+.review-stat.done svg { color: var(--done); }
+.review-stat.primary svg { color: var(--primary); }
+.review-stat.activity svg { color: var(--activity); }
+.review-stat.danger svg { color: var(--danger); }
+.review-next { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--primary-soft); color: var(--primary-text); font-size: 14px; }
+@media (max-width: 760px) {
+  .review-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-head { flex-direction: column; text-align: center; }
+}
