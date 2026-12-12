@@ -133,6 +133,11 @@ CREATE TABLE IF NOT EXISTS academic_items (
 CREATE INDEX IF NOT EXISTS idx_academic_user ON academic_items(user_id, kind);
 `);
 
+// Classes repeat once, daily or weekly; a one-off class needs its date.
+if (!db.prepare('PRAGMA table_info(classes)').all().some((c) => c.name === 'class_date')) {
+  db.exec('ALTER TABLE classes ADD COLUMN class_date TEXT');
+}
+
 export function prefsFor(userId) {
   let p = db.prepare('SELECT * FROM user_preferences WHERE user_id = ?').get(userId);
   if (!p) {
