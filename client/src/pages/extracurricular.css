@@ -1,0 +1,89 @@
+/* Extracurricular: summary strip, tabs, activity cards (teal), conflicts (soft red), deadlines (orange). */
+.ex-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.ex-stat {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), border-color var(--fast);
+}
+.ex-stat:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.ex-stat:active { transform: scale(0.98); }
+.ex-stat.active { border-color: color-mix(in srgb, var(--activity) 45%, var(--border)); }
+.ex-stat-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.ex-stat-body { display: flex; flex-direction: column; min-width: 0; }
+.ex-stat b { font-family: var(--font-display); font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.ex-stat-body > span { font-size: 13px; color: var(--text-2); font-weight: 500; }
+.ex-stat em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-stat.k-activity .ex-stat-ic { background: var(--activity-soft); color: var(--activity-text); }
+.ex-stat.k-done .ex-stat-ic { background: var(--done-soft); color: var(--done-text); }
+.ex-stat.k-deadline .ex-stat-ic { background: var(--deadline-soft); color: var(--deadline-text); }
+.ex-stat.k-deadline b { color: var(--deadline-text); }
+
+.ex-waiting { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; padding: 16px 20px; border-left: 4px solid var(--activity); animation: slide-in var(--med) var(--ease); }
+.ex-waiting > .grow { flex: 0 1 320px; }
+.ex-waiting-list { flex: 1; min-width: 0; }
+.ex-waiting-row { gap: 10px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); }
+
+.ex-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ex-clash-note { display: inline-flex; align-items: center; gap: 6px; color: var(--danger-text); }
+
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+.ex-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 14px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); animation: slide-in var(--med) var(--ease);
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), opacity var(--med);
+}
+.ex-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ex-card:focus-visible { outline-offset: 2px; border-radius: var(--radius-lg); }
+.ex-card.s-cancelled { opacity: 0.7; }
+.ex-card.s-cancelled .ex-title { text-decoration: line-through; color: var(--muted); }
+
+.ex-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ex-cat { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--activity-text); min-width: 0; }
+.ex-cat-ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--activity-soft); flex: none; }
+.ex-card.s-completed .ex-cat { color: var(--done-text); }
+.ex-card.s-completed .ex-cat-ic { background: var(--done-soft); }
+.ex-card.s-cancelled .ex-cat { color: var(--muted); }
+.ex-card.s-cancelled .ex-cat-ic { background: var(--surface-2); }
+
+.ex-status { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: none; }
+.ex-status.s-interested { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.ex-status.s-registered { background: var(--activity-soft); color: var(--activity-text); }
+.ex-status.s-upcoming { background: var(--primary-soft); color: var(--primary-text); }
+.ex-status.s-completed { background: var(--done-soft); color: var(--done-text); }
+.ex-status.s-cancelled { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+.ex-title { font-size: 17px; line-height: 1.3; }
+.ex-meta { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text-2); }
+.ex-meta > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ex-meta svg { color: var(--muted); flex: none; }
+.ex-reg { font-weight: 500; }
+.ex-reg.soon { color: var(--deadline-text); font-weight: 600; }
+.ex-reg.soon svg { color: var(--deadline); }
+.ex-reg.closed { color: var(--muted); }
+
+.ex-clash { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--danger-text); }
+.ex-clash svg { flex: none; color: var(--danger); }
+
+.ex-foot { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+.btn.ex-quick { background: var(--activity-soft); color: var(--activity-text); border-color: transparent; }
+.btn.ex-quick:hover { background: var(--activity-soft); color: var(--activity-text); box-shadow: var(--shadow-sm); }
+
+@media (max-width: 1100px) {
+  .ex-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-waiting { flex-direction: column; align-items: stretch; gap: 12px; }
+  .ex-waiting > .grow { flex: none; }
+}
+@media (max-width: 760px) {
+  .ex-stats { gap: 10px; }
+  .ex-stat { padding: 12px 14px; gap: 10px; }
+  .ex-stat-ic { width: 34px; height: 34px; border-radius: 10px; }
+  .ex-stat b { font-size: 22px; }
+  .ex-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ex-toolbar .tabs { width: 100%; overflow-x: auto; }
+  .ex-toolbar .tabs button { padding: 7px 8px; flex: 1 0 auto; font-size: 13px; }
+  .ex-toolbar .tabs .count { margin-left: 4px; }
+  .extracurricular .page-actions { width: 100%; }
+  .extracurricular .page-actions .btn { flex: 1; }
+}
