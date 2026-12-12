@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { publicRouter, router as account } from './routes/account.js';
 import { router as classes } from './routes/classes.js';
 import { router as tasks } from './routes/tasks.js';
-import { router as goals } from './routes/goals.js';
-import { activities, reminders } from './routes/activities.js';
+import { activities } from './routes/activities.js';
+import { router as academics } from './routes/academics.js';
 import { router as views } from './routes/views.js';
 import { aiEnabled } from './lib/ai.js';
 
@@ -20,9 +20,8 @@ app.get('/api/health', (req, res) => res.json({ ok: true, ai: aiEnabled() }));
 app.use('/api', publicRouter);
 app.use('/api/classes', classes);
 app.use('/api/tasks', tasks);
-app.use('/api/goals', goals);
 app.use('/api/activities', activities);
-app.use('/api/reminders', reminders);
+app.use('/api/academics', academics);
 app.use('/api', account);
 app.use('/api', views);
 
