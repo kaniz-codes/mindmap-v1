@@ -5,4 +5,4 @@ export * from './scheduler/time-blocks.js';
 export * from './scheduler/workload.js';
 export * from './scheduler/placement.js';
 export * from './scheduler/tasks.js';
-export * from './scheduler/goals.js';
+export * from './scheduler/academics.js';
