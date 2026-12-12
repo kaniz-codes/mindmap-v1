@@ -1,0 +1,36 @@
+/* Reschedule dialog: free times as tiles instead of text rows. */
+.slot-task { min-width: 240px; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 10px; padding-top: 8px; }
+.slot-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 14px; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  cursor: pointer; text-align: left; color: var(--text); font: inherit;
+  transition: border-color var(--fast, .15s), background var(--fast, .15s), transform var(--fast, .15s);
+}
+.slot-tile:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.slot-tile.picked { border-color: var(--primary); background: var(--primary-soft); }
+.slot-best {
+  position: absolute; top: -10px; left: 12px;
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px;
+  border-radius: 999px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 600;
+}
+.slot-check {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: #fff;
+}
+.slot-day { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.slot-date { font-size: 13px; color: var(--muted); }
+.slot-time { margin-top: 8px; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.slot-end { font-size: 13px; color: var(--muted); }
+.slot-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.slot-reason {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+}
+.slot-reason.ok { background: var(--done-soft); color: var(--done-text); }
+.slot-reason.warn { background: var(--deadline-soft); color: var(--deadline-text); }
+
+@media (max-width: 560px) {
+  .slot-grid { grid-template-columns: 1fr 1fr; }
+  .slot-time { font-size: 19px; }
+}
