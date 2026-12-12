@@ -1,0 +1,14 @@
+.chat-card { display: flex; flex-direction: column; padding: 0; height: calc(100vh - 220px); min-height: 420px; overflow: hidden; }
+.chat-log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { max-width: 78%; padding: 10px 14px; border-radius: var(--radius); white-space: pre-wrap; line-height: 1.5; }
+.chat-msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.assistant { align-self: flex-start; background: var(--surface-2); border-bottom-left-radius: 4px; }
+.chat-msg.error { background: var(--danger-soft); color: var(--danger-text); }
+.chat-empty { margin: auto; text-align: center; display: grid; justify-items: center; gap: 10px; max-width: 460px; color: var(--primary-text); }
+.chat-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+.chat-input .input { flex: 1; }
+@media (max-width: 760px) {
+  .chat-card { height: calc(100vh - 240px - var(--bottomnav)); }
+  .chat-msg { max-width: 90%; }
+}
