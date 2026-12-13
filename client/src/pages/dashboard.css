@@ -156,7 +156,7 @@
 
 /* Day timeline: the whole day as one bar. */
 .day-tl { margin-bottom: 20px; }
-.dtl-track { position: relative; height: 56px; margin-top: 66px; border-radius: 12px; background: var(--surface-2); }
+.dtl-track { --tl-h: 56px; position: relative; height: var(--tl-h); margin-top: 66px; border-radius: 12px; background: var(--surface-2); }
 .dtl-block {
   position: absolute; top: 6px; bottom: 6px; display: flex; align-items: center; padding: 0 8px; min-width: 4px;
   border-radius: 8px; font-size: 12px; font-weight: 600; overflow: hidden; box-sizing: border-box; border: 2px solid var(--surface-2);
@@ -168,9 +168,10 @@
 .dtl-block.gap { background: var(--done-soft); color: var(--done-text); border-style: dashed; border-color: var(--free); }
 .dtl-block.done span { text-decoration: line-through; }
 .dtl-block.past { opacity: 0.45; }
-.dtl-now { position: absolute; left: 0; bottom: 100%; transform: translateX(-50%); margin-bottom: 2px; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; transition: left 30s linear; }
+.dtl-now { position: absolute; left: 0; bottom: -4px; transform: translateX(-50%); z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; transition: left 30s linear; }
 .dtl-now svg { width: 36px; height: 50px; fill: var(--text, #111); display: block; }
-.dtl-now::after { content: ""; width: 2px; height: 12px; background: var(--danger); border-radius: 2px; }
+/* The line runs down through the bar so it marks the exact minute. */
+.dtl-now::after { content: ""; width: 2px; height: calc(var(--tl-h) + 14px); background: var(--danger); border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { .dtl-now { transition: none; } }
 .dtl-ticks { position: relative; height: 18px; margin-top: 6px; }
 .dtl-ticks span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -184,7 +185,7 @@
 .dtl-legend i.activity { background: var(--activity); }
 .dtl-legend i.gap { background: var(--done-soft); border: 1.5px dashed var(--free); }
 @media (max-width: 760px) {
-  .dtl-track { height: 48px; }
+  .dtl-track { --tl-h: 48px; }
   .dtl-block { font-size: 11px; padding: 0 5px; }
   .dtl-ticks span:nth-child(even) { display: none; }
 }
