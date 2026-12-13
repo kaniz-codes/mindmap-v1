@@ -315,7 +315,8 @@ router.post('/chat', async (req, res) => {
   const context = JSON.stringify({ now: T.nowDt(), weekday: T.DAY_NAMES[new Date().getDay()], student: user, next7Days: week, deadlines14Days: deadlines });
 
   const ai = await askJsonChat(`${CHAT_SYSTEM}\n\nSchedule data:\n${context}`, messages);
-  if (typeof ai?.data?.reply === 'string' && ai.data.reply.trim()) return res.json({ reply: ai.data.reply.trim(), ai: true });
+  // Some models double-escape line breaks inside the JSON string, which would show up as a literal backslash-n.
+  if (typeof ai?.data?.reply === 'string' && ai.data.reply.trim()) return res.json({ reply: ai.data.reply.replace(/\\n/g, '\n').trim(), ai: true });
 
   const next = deadlines.slice(0, 5).map((d) => `- ${d.title} (due ${d.due.replace('T', ' ')})`).join('\n');
   res.json({ ai: false, reply: `The AI assistant is offline right now, so here is what is coming up:\n${next || '- Nothing due in the next two weeks.'}` });
